@@ -117,36 +117,6 @@
     updateSpy();
   }
 
-  /* ---------- 견적 폼 → 메일 앱 (문의 분야에 따라 sales / info) ---------- */
-  var quoteForm = document.querySelector('form.js-quote');
-  if (quoteForm) {
-    quoteForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      function val(n) {
-        var el = quoteForm.elements[n];
-        return el && el.value ? String(el.value).trim() : '';
-      }
-      var sel = quoteForm.elements['field'];
-      var opt = sel ? sel.options[sel.selectedIndex] : null;
-      var to = (opt && opt.getAttribute('data-mail')) || 'info@kspolymer.com';
-      var fieldName = opt ? opt.textContent.replace(/\s+/g, ' ').trim() : '';
-      var name = val('name');
-      var subject = '[홈페이지 견적문의] ' + (fieldName || '문의') + (name ? ' — ' + name : '');
-      var body = [
-        '성함/상호: ' + name,
-        '연락처: ' + val('phone'),
-        '현장 주소: ' + val('address'),
-        '문의 분야: ' + fieldName,
-        '',
-        '문의 내용:',
-        val('message')
-      ].join('\r\n');
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      var fine = quoteForm.querySelector('.fine');
-      if (fine) fine.textContent = '메일 앱이 열리지 않으면 ' + to + ' 으로 보내주세요.';
-    });
-  }
-
   /* =========================================================
      언어 — Google Translate Element + 전화번호 스위처
      ========================================================= */
@@ -244,4 +214,163 @@
       applyLang(v || 'ko');
     }
   });
+
+  /* =========================================================
+     견적 폼 — 문자(SMS) · 메일 두 가지로 보내기
+     ========================================================= */
+  var SMS_TO = '01067590806';
+  var SMS_LABEL = '010-6759-0806';
+  var quoteForm = document.querySelector('form.js-quote');
+  if (quoteForm) {
+    var qStatus = quoteForm.querySelector('.status');
+    var qSmsBtn = quoteForm.querySelector('#q-sms');
+    var qMailBtn = quoteForm.querySelector('#q-mail');
+    var F = quoteForm.elements;
+    var fName = F['name'], fTel = F['phone'], fAddr = F['address'], fField = F['field'], fMsg = F['message'];
+
+    function val(el) { return el && el.value ? String(el.value).trim() : ''; }
+    function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+
+    /* 연락처 자동 하이픈 (끝에서 입력할 때만) */
+    function formatTel(raw) {
+      var d = digits(raw);
+      if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      if (d.length === 10 && d.slice(0, 2) === '02') return '02-' + d.slice(2, 6) + '-' + d.slice(6);
+      if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+      if (d.length === 9 && d.slice(0, 2) === '02') return '02-' + d.slice(2, 5) + '-' + d.slice(5);
+      return digits(raw).length > 11 ? raw : d;
+    }
+    if (fTel) {
+      fTel.addEventListener('input', function () {
+        if (fTel.selectionStart !== null && fTel.selectionStart !== fTel.value.length) return;
+        var next = formatTel(fTel.value);
+        if (next !== fTel.value) fTel.value = next;
+      });
+    }
+
+    function fieldInfo() {
+      var opt = fField ? fField.options[fField.selectedIndex] : null;
+      return {
+        name: opt ? opt.textContent.replace(/\s+/g, ' ').trim() : '',
+        mail: (opt && opt.getAttribute('data-mail')) || 'info@kspolymer.com'
+      };
+    }
+
+    function payload() {
+      var fi = fieldInfo();
+      return {
+        name: val(fName), phone: val(fTel), address: val(fAddr),
+        field: fi.name, mail: fi.mail, message: val(fMsg)
+      };
+    }
+
+    function smsBody(p) {
+      return [
+        '[KS POLYMER 견적문의]',
+        '성함: ' + p.name,
+        '연락처: ' + p.phone,
+        '현장/지역: ' + p.address,
+        '분야: ' + p.field,
+        '내용: ' + p.message
+      ].join('\n');
+    }
+
+    function smsUrl(p) {
+      return 'sms:' + SMS_TO + '?body=' + encodeURIComponent(smsBody(p));
+    }
+
+    function mailUrl(p) {
+      var subject = '[홈페이지 견적문의] ' + (p.field || '문의') + (p.name ? ' — ' + p.name : '');
+      var body = [
+        '성함/상호: ' + p.name,
+        '연락처: ' + p.phone,
+        '현장 주소: ' + p.address,
+        '문의 분야: ' + p.field,
+        '',
+        '문의 내용:',
+        p.message
+      ].join('\r\n');
+      return 'mailto:' + p.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    function note(html, tone) {
+      if (!qStatus) return;
+      if (!html) { qStatus.className = 'status'; qStatus.textContent = ''; return; }
+      qStatus.className = 'status is-on ' + (tone || 'is-info');
+      qStatus.innerHTML = html;
+    }
+
+    function markErr(el, on) {
+      var box = el && el.closest ? el.closest('.f') : null;
+      if (box) box.classList.toggle('is-err', !!on);
+    }
+
+    /* 빈 값 · 연락처 형식 확인 */
+    function validate() {
+      [fName, fTel].forEach(function (el) { markErr(el, false); });
+      var bad = [];
+      if (!val(fName)) bad.push({ el: fName, label: '성함/상호' });
+      var d = digits(val(fTel));
+      if (!val(fTel)) bad.push({ el: fTel, label: '연락처' });
+      else if (d.length < 8 || d.length > 12) bad.push({ el: fTel, label: '연락처 형식' });
+      if (!bad.length) return true;
+      bad.forEach(function (b) { markErr(b.el, true); });
+      if (bad.length === 1) {
+        note(bad[0].label === '성함/상호' ? '성함(상호)을 입력해 주세요.'
+          : bad[0].label === '연락처' ? '연락처를 입력해 주세요.'
+          : '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)', 'is-err');
+      } else {
+        note(bad.map(function (b) { return b.label; }).join(' · ') + '를 확인해 주세요.', 'is-err');
+      }
+      try { bad[0].el.focus(); } catch (e) { /* noop */ }
+      return false;
+    }
+
+    function isMobile() {
+      var ua = navigator.userAgent || '';
+      if (/Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(ua)) return true;
+      /* 터치 기기 + 작은 화면 (PC 터치 노트북은 아래 확인 절차에서 바로잡음) */
+      return navigator.maxTouchPoints > 0 && window.innerWidth <= 1024;
+    }
+
+    var PC_SMS_NOTE = 'PC에서는 문자 앱이 열리지 않을 수 있습니다. <b>✉️ 메일로 보내기</b>를 사용하시거나 <a href="tel:' + SMS_TO + '">' + SMS_LABEL + '</a>으로 전화·문자 주세요.';
+    var MOBILE_SMS_NOTE = '휴대폰 문자 앱에 내용이 채워집니다. 전송 버튼을 눌러 보내 주세요. 앱이 열리지 않으면 <a href="sms:' + SMS_TO + '">' + SMS_LABEL + '</a>으로 문자 주세요.';
+
+    function sendSms(p) {
+      note(isMobile() ? MOBILE_SMS_NOTE : PC_SMS_NOTE, isMobile() ? 'is-ok' : 'is-warn');
+      /* 앱이 열려 페이지가 가려지면 그대로, 1.5초 뒤에도 그대로면 PC 안내로 보정 */
+      var left = false;
+      function onVis() {
+        if (document.visibilityState === 'hidden') {
+          left = true;
+          document.removeEventListener('visibilitychange', onVis);
+        }
+      }
+      document.addEventListener('visibilitychange', onVis);
+      if (window.blur) window.addEventListener('blur', function () { left = true; }, { once: true });
+      window.location.href = smsUrl(p);
+      setTimeout(function () {
+        document.removeEventListener('visibilitychange', onVis);
+        if (!left && document.visibilityState === 'visible') note(PC_SMS_NOTE, 'is-warn');
+      }, 1500);
+    }
+
+    function send(kind) {
+      if (!validate()) return;
+      var p = payload();
+      if (kind === 'sms') {
+        sendSms(p);
+      } else {
+        note('메일 앱이 열립니다. 열리지 않으면 <a href="mailto:' + p.mail + '">' + p.mail + '</a>으로 보내 주세요.', 'is-ok');
+        window.location.href = mailUrl(p);
+      }
+    }
+
+    if (qSmsBtn) qSmsBtn.addEventListener('click', function () { send('sms'); });
+    if (qMailBtn) qMailBtn.addEventListener('click', function (e) { e.preventDefault(); send('mail'); });
+    quoteForm.addEventListener('submit', function (e) { e.preventDefault(); send('mail'); });
+
+    window.KSP = window.KSP || {};
+    window.KSP.quote = { payload: payload, smsBody: smsBody, smsUrl: smsUrl, mailUrl: mailUrl };
+  }
 })();

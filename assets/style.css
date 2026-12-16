@@ -510,8 +510,21 @@ body.nav-open .mnav{opacity:1;pointer-events:auto}
 .form .btn{width:100%;justify-content:center;margin-top:6px}
 .form .fine{margin:12px 0 0;font-size:11px;color:#98a4b1;line-height:1.6}
 .form .fine a{color:#6b7887;border-bottom:1px solid rgba(0,0,0,.15)}
+/* 견적 폼 — 문자(SMS) · 메일 두 가지 보내기 */
+.form .form__actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:8px}
+.form .form__actions .btn{width:100%;justify-content:center;margin-top:0;min-width:0}
+.form .status{display:none;margin:12px 0 0;padding:11px 13px;border-radius:11px;font-size:12.2px;line-height:1.65;letter-spacing:-.01em}
+.form .status.is-on{display:block}
+.form .status.is-info{background:#f2f6fa;color:#3d556e;border:1px solid #dbe5ee}
+.form .status.is-ok{background:#eef6f0;color:#2c5b3b;border:1px solid #cfe3d4}
+.form .status.is-warn{background:#fff6e7;color:#7c5514;border:1px solid #f0dcb2}
+.form .status.is-err{background:#fdeeee;color:#8a2f2f;border:1px solid #f1cfcf}
+.form .status a{color:inherit;font-weight:700;border-bottom:1px solid currentColor}
+.form .f.is-err input,.form .f.is-err select,.form .f.is-err textarea{border-color:#dda0a0;background:#fffafa}
+@media (min-width:600px){.form .form__actions{grid-template-columns:1.08fr .92fr}}
 @media (max-width:1080px){.ct__in{grid-template-columns:1fr}}
-@media (max-width:560px){.form{padding:22px;border-radius:20px}.form .row2{grid-template-columns:1fr}}
+@media (max-width:560px){.form{padding:22px;border-radius:20px}.form .row2{grid-template-columns:1fr}
+  .form .form__actions{grid-template-columns:1fr}.form .form__actions .btn{font-size:14px}}
 
 /* =========================================================
    FOOTER

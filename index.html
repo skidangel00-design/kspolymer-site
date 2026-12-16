@@ -486,8 +486,12 @@
         </select>
       </div>
       <div class="f"><label for="q-msg">문의 내용</label><textarea id="q-msg" name="message" placeholder="누수 부위, 면적, 시공 시기 등"></textarea></div>
-      <button class="btn btn--gold" type="submit">견적 요청 보내기 <span class="arw">→</span></button>
-      <p class="fine">보내기 버튼을 누르면 메일 앱이 열립니다. 문의 분야에 따라 <a href="mailto:info@kspolymer.com">info@kspolymer.com</a> (시공·견적) 또는 <a href="mailto:sales@kspolymer.com">sales@kspolymer.com</a> (제품·OEM)으로 발송됩니다.</p>
+      <div class="form__actions">
+        <button class="btn btn--gold" type="button" id="q-sms">📱 문자로 바로 보내기</button>
+        <button class="btn btn--line" type="submit" id="q-mail">✉️ 메일로 보내기</button>
+      </div>
+      <p class="status" id="q-status" role="status" aria-live="polite"></p>
+      <p class="fine">문자 버튼은 휴대폰 메시지 앱에 견적 내용이 채워집니다. 메일은 문의 분야에 따라 <a href="mailto:info@kspolymer.com">info@kspolymer.com</a> (시공·견적) 또는 <a href="mailto:sales@kspolymer.com">sales@kspolymer.com</a> (제품·OEM)으로 열립니다.</p>
     </form>
   </div>
 </section>
