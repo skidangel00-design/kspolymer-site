@@ -5,7 +5,7 @@
 
 - 대표: **허승석**
 - 연락처: **010-6759-0806** · +82-10-6759-0806
-- 메일: 제품·OEM **sales@kspolymer.com** / 시공·견적 **info@kspolymer.com** (보조 ks-polymer@naver.com)
+- 메일: 제품·OEM **sales@kspolymer.com** / 시공·견적 **info@kspolymer.com**
 - 주소: 서울특별시 용산구 한남대로28길 42
 - 도메인: **kspolymer.com** (배포 절차는 [`DEPLOY.md`](DEPLOY.md))
 
