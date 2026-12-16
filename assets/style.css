@@ -354,26 +354,26 @@ body.nav-open .mnav{opacity:1;pointer-events:auto}
 }
 
 /* =========================================================
-   OEM / EXPORT BAND
+   BRAND / SUPPLY BAND
    ========================================================= */
-.oem{position:relative;overflow:hidden;background:var(--ink);color:#fff}
-.oem__in{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.oem__copy .h2{margin:18px 0 20px;max-width:20ch}
-.oem__copy .lead{color:rgba(255,255,255,.7);max-width:44ch}
-.oem__list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:2px}
-.oem__list li{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
-.oem__list li b{font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold);padding-top:3px}
-.oem__list li p{margin:0;font-size:14px;color:rgba(255,255,255,.82);line-height:1.7}
-.oem__list li p small{display:block;color:rgba(255,255,255,.45);font-size:12.4px;margin-top:4px}
-.oem__vis{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(160deg,#f6f7f9,#e6eaef);padding:26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.oem__vis img{width:100%;border-radius:8px}
-.oem__vis figcaption{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'Archivo',sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7c8899}
-.oem__vis figcaption b{color:#0b1c30;letter-spacing:.16em}
-.oem__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.oem__mail{margin:16px 0 0;font-size:12.6px;color:rgba(255,255,255,.55)}
-.oem__mail a{color:var(--gold-2);border-bottom:1px solid rgba(201,162,75,.4)}
-@media (max-width:980px){.oem__in{grid-template-columns:1fr;gap:40px}}
-@media (max-width:640px){.oem__vis{padding:16px;border-radius:20px}}
+.brand{position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.brand__in{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.brand__copy .h2{margin:18px 0 20px;max-width:20ch}
+.brand__copy .lead{color:rgba(255,255,255,.7);max-width:44ch}
+.brand__list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:2px}
+.brand__list li{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.brand__list li b{font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold);padding-top:3px}
+.brand__list li p{margin:0;font-size:14px;color:rgba(255,255,255,.82);line-height:1.7}
+.brand__list li p small{display:block;color:rgba(255,255,255,.45);font-size:12.4px;margin-top:4px}
+.brand__vis{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(160deg,#f6f7f9,#e6eaef);padding:26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.brand__vis img{width:100%;border-radius:8px}
+.brand__vis figcaption{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'Archivo',sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7c8899}
+.brand__vis figcaption b{color:#0b1c30;letter-spacing:.16em}
+.brand__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.brand__mail{margin:16px 0 0;font-size:12.6px;color:rgba(255,255,255,.55)}
+.brand__mail a{color:var(--gold-2);border-bottom:1px solid rgba(201,162,75,.4)}
+@media (max-width:980px){.brand__in{grid-template-columns:1fr;gap:40px}}
+@media (max-width:640px){.brand__vis{padding:16px;border-radius:20px}}
 
 /* =========================================================
    FILTER + CASES
@@ -992,7 +992,7 @@ body.lb-open{overflow:hidden}
 }
 
 /* ---------- 그리드 자식 폭 고정 (모바일 가로 넘침 방지) ---------- */
-.split>*,.two>*,.three>*,.four>*,.pitem>*,.ct__in>*,.oem__in>*,.co__in>*,.sys__in>*,
+.split>*,.two>*,.three>*,.four>*,.pitem>*,.ct__in>*,.brand__in>*,.co__in>*,.sys__in>*,
 .mblock,.mblock>*,.pitem__body,.filterbar__row,.chips,.dl,.dl>*,.ft__top>*{min-width:0}
 .tbl__wrap,.tbl,.layers,.ggrid,.acc,.acc__bd{max-width:100%}
 .tbl__wrap{contain:inline-size}
