@@ -117,6 +117,36 @@
     updateSpy();
   }
 
+  /* ---------- 견적 폼 → 메일 앱 (문의 분야에 따라 sales / info) ---------- */
+  var quoteForm = document.querySelector('form.js-quote');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      function val(n) {
+        var el = quoteForm.elements[n];
+        return el && el.value ? String(el.value).trim() : '';
+      }
+      var sel = quoteForm.elements['field'];
+      var opt = sel ? sel.options[sel.selectedIndex] : null;
+      var to = (opt && opt.getAttribute('data-mail')) || 'info@kspolymer.com';
+      var fieldName = opt ? opt.textContent.replace(/\s+/g, ' ').trim() : '';
+      var name = val('name');
+      var subject = '[홈페이지 견적문의] ' + (fieldName || '문의') + (name ? ' — ' + name : '');
+      var body = [
+        '성함/상호: ' + name,
+        '연락처: ' + val('phone'),
+        '현장 주소: ' + val('address'),
+        '문의 분야: ' + fieldName,
+        '',
+        '문의 내용:',
+        val('message')
+      ].join('\r\n');
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var fine = quoteForm.querySelector('.fine');
+      if (fine) fine.textContent = '메일 앱이 열리지 않으면 ' + to + ' 으로 보내주세요.';
+    });
+  }
+
   /* =========================================================
      언어 — Google Translate Element + 전화번호 스위처
      ========================================================= */
