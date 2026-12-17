@@ -37,14 +37,9 @@
     return isSup(p) ? p : '';
   }
 
-  /* 기기 언어 목록에서 첫 번째로 지원되는 언어. 한국어가 먼저면 원문. */
-  function detectLang() {
-    var list = [];
-    try {
-      if (navigator.languages && navigator.languages.length) list = navigator.languages;
-      else if (navigator.language) list = [navigator.language];
-      else if (navigator.userLanguage) list = [navigator.userLanguage];
-    } catch (e) {}
+  /* 언어 목록에서 첫 번째로 지원되는 언어. 한국어가 먼저면 원문. */
+  function pickLang(list) {
+    list = list || [];
     for (var i = 0; i < list.length; i++) {
       var c = tag2code(list[i]);
       if (!c) continue;
@@ -52,6 +47,16 @@
       if (isSup(c)) return c;
     }
     return 'en'; /* 미지원 외국어는 영어 */
+  }
+
+  function detectLang() {
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) list = navigator.languages;
+      else if (navigator.language) list = [navigator.language];
+      else if (navigator.userLanguage) list = [navigator.userLanguage];
+    } catch (e) {}
+    return pickLang(list);
   }
 
   /* 검색엔진·미리보기 봇은 원문(한국어)만 본다 */
@@ -135,6 +140,8 @@
     manual: manual,
     supported: SUP_LIST,
     detect: detectLang,
+    detectFrom: pickLang,   /* 검증용: 임의의 언어 목록으로 판정 */
+    map: tag2code,          /* 검증용: 브라우저 태그 → 번역 코드 */
     set: setLang,
     isSupported: isSup
   };
