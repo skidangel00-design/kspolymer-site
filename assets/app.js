@@ -121,9 +121,10 @@
      언어 — Google Translate Element + 전화번호 스위처
      ========================================================= */
   var KR = { label: '010-6759-0806', href: 'tel:01067590806', intl: '+82-10-6759-0806', intlHref: 'tel:+821067590806' };
-  var LANGS = { ko: 'KR', en: 'EN', 'zh-CN': 'CN', 'zh-TW': 'TW', vi: 'VI', ja: 'JA', fr: 'FR', es: 'ES', de: 'DE', ru: 'RU', ar: 'AR', th: 'TH', id: 'ID' };
+  var LANGS = { ko: 'KR', en: 'EN', 'zh-CN': 'CN', 'zh-TW': 'TW', ja: 'JA', vi: 'VI', th: 'TH', id: 'ID', ms: 'MY', ru: 'RU', es: 'ES', fr: 'FR', de: 'DE', it: 'IT', pt: 'PT', ar: 'AR', hi: 'IN', tr: 'TR', mn: 'MN', uz: 'UZ', kk: 'KZ', nl: 'NL', pl: 'PL', uk: 'UA', fa: 'IR', he: 'IL', iw: 'IL', tl: 'PH', sv: 'SE', my: 'MM', km: 'KH', ne: 'NP', ur: 'PK', bn: 'BD' };
 
   function currentLang() {
+    if (window.KSP_I18N && window.KSP_I18N.lang) return window.KSP_I18N.lang;
     var m = document.cookie.match(/(?:^|;\s*)googtrans=\/ko\/([^;]+)/);
     if (m) return decodeURIComponent(m[1]);
     return 'ko';
@@ -143,6 +144,10 @@
   }
 
   function setLang(code) {
+    /* 수동 선택 — localStorage 에 저장해 다음 페이지에서도 유지한다 */
+    if (window.KSP_I18N && window.KSP_I18N.set) {
+      try { window.KSP_I18N.set(code); return; } catch (e) {}
+    }
     var host = location.hostname;
     var expire = ';expires=Thu, 01 Jan 1970 00:00:00 GMT';
     var domains = ['', ';domain=' + host, ';domain=.' + host];
@@ -194,7 +199,6 @@
     try {
       new google.translate.TranslateElement({
         pageLanguage: 'ko',
-        includedLanguages: 'en,zh-CN,zh-TW,vi,ja,fr,es,de,ru,ar,th,id',
         autoDisplay: false
       }, 'google_translate_element');
     } catch (err) { /* 번역 엔진을 못 불러와도 자체 선택기는 동작 */ }
@@ -211,6 +215,7 @@
   document.addEventListener('change', function (e) {
     if (e.target && e.target.classList && e.target.classList.contains('goog-te-combo')) {
       var v = e.target.value || 'ko';
+      try { localStorage.setItem('ksp_lang_manual', v || 'ko'); } catch (err) {}
       applyLang(v || 'ko');
     }
   });

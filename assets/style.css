@@ -1200,3 +1200,22 @@ tr[id]:target th{box-shadow:inset 3px 0 0 var(--gold)}
 @media (max-width:640px){
   tr[id]{scroll-margin-top:120px}
 }
+
+/* ============================================================
+   기기 언어 자동 번역 (2026-12) — Google 번역 상단 배너 정리
+   ============================================================ */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+#goog-te-banner-frame{display:none!important;visibility:hidden!important}
+body{top:0!important}
+html{top:0!important}
+#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.goog-te-spinner-pos{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important;border:0!important}
+.goog-te-gadget .goog-te-gadget-icon,.goog-logo-link{display:none!important}
+/* 언어 메뉴가 길어져도 화면 안에서 스크롤되게 */
+.lang__menu{overscroll-behavior:contain}
+.lang__menu button[data-lang]{flex:0 0 auto}
+@media (max-width:480px){
+  .lang__menu{width:min(280px,calc(100vw - 32px))}
+  .lang--mobile .lang__menu{width:100%}
+}
