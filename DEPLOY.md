@@ -26,7 +26,8 @@ work/homepage/
   sitemap.xml
   assets/
     style.css         디자인 시스템 (다크 네이비 #0b1c30 / 골드 #c9a24b)
-    app.js            헤더·메뉴·리빌·언어(Google 번역)·아코디언·섹션 내비
+    app.js            헤더·메뉴·리빌·언어(Google 번역)·아코디언·섹션 내비·견적 폼
+    diagnostic.js     스마트 공법·제품 진단기 (3단계 선택 → 추천 → 견적 폼 자동 채움)
     cases.js          시공사례 렌더링/필터/라이트박스
     data/cases.js     365건 데이터 (페이지에서 직접 로드)
     data/cases.json   같은 데이터의 JSON 원본

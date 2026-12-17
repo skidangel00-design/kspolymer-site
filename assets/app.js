@@ -370,7 +370,27 @@
     if (qMailBtn) qMailBtn.addEventListener('click', function (e) { e.preventDefault(); send('mail'); });
     quoteForm.addEventListener('submit', function (e) { e.preventDefault(); send('mail'); });
 
+    /* 진단기(#diagnostic) 등 다른 스크립트가 폼을 채울 때 쓰는 공개 함수 */
+    function prefill(opts) {
+      if (!opts) return false;
+      if (fField && opts.field) {
+        var want = String(opts.field).replace(/\s+/g, ' ').trim();
+        for (var i = 0; i < fField.options.length; i++) {
+          var label = fField.options[i].textContent.replace(/\s+/g, ' ').trim();
+          if (label === want) { fField.selectedIndex = i; break; }
+        }
+      }
+      if (fMsg && opts.summary) {
+        var cur = val(fMsg);
+        if (!cur) fMsg.value = opts.summary;
+        else if (cur.indexOf('[스마트 진단]') >= 0) fMsg.value = opts.summary;
+        else fMsg.value = cur.replace(/\s+$/, '') + '\n\n' + opts.summary;
+      }
+      note('진단 결과가 <b>문의 분야</b>와 <b>문의 내용</b>에 채워졌습니다. 성함 · 연락처 · 현장 주소만 확인해 주세요.', 'is-info');
+      return true;
+    }
+
     window.KSP = window.KSP || {};
-    window.KSP.quote = { payload: payload, smsBody: smsBody, smsUrl: smsUrl, mailUrl: mailUrl };
+    window.KSP.quote = { payload: payload, smsBody: smsBody, smsUrl: smsUrl, mailUrl: mailUrl, prefill: prefill };
   }
 })();

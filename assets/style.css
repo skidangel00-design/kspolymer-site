@@ -1,7 +1,7 @@
 @charset "utf-8";
 /* =========================================================
    KS POLYMER — homepage prototype
-   시안 A: 반반 분할 히어로  ·  시안 B: 상하 2단 밴드
+   A안: 반반 분할 히어로  ·  B안: 상하 2단 밴드
    ========================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 
@@ -98,6 +98,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hd__nav a{font-size:14px;font-weight:500;color:rgba(255,255,255,.82);position:relative;padding:6px 0;transition:color .25s;white-space:nowrap}
 .hd__nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--gold);transition:right .4s var(--ease)}
 .hd__nav a:hover{color:#fff}
+.hd__nav a.is-hot{color:var(--gold-2)}
+.hd__nav a.is-hot::after{opacity:.45}
+.hd.is-solid .hd__nav a.is-hot{color:#8d6f28}
 .hd__nav a:hover::after{right:0}
 .hd__side{display:flex;align-items:center;gap:14px;margin-left:8px}
 .hd__tel{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border-radius:999px;white-space:nowrap;flex:0 0 auto;
@@ -1040,4 +1043,146 @@ html.translated-ltr .hd__tel,html.translated-rtl .hd__tel{font-size:12.4px;paddi
   .fselect{flex:1 1 calc(50% - 4px);min-width:0}
   .fselect select{font-size:12.4px}
   .fcount{margin-bottom:16px}
+}
+
+/* =========================================================
+   SMART DIAGNOSTIC — 스마트 공법·제품 진단 (#diagnostic)
+   3단계 선택 → 추천 카드 → 견적 폼 자동 채움
+   ========================================================= */
+.diag{background:var(--ink);color:#fff;overflow:hidden}
+.diag::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 90% at 92% 0%,rgba(201,162,75,.16),transparent 58%),
+             radial-gradient(60% 80% at 0% 100%,rgba(27,60,96,.5),transparent 62%)}
+.diag .wrap{position:relative;z-index:1}
+.diag .lead{color:rgba(255,255,255,.68);margin-top:14px;max-width:46ch}
+.diag__tel{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;
+  font-family:'Archivo','Noto Sans KR',sans-serif;font-weight:700;font-size:15px;letter-spacing:.01em;
+  transition:background .3s,border-color .3s,color .3s}
+.diag__tel:hover{background:var(--gold);border-color:var(--gold);color:#22190a}
+
+.diag__box{position:relative;border:1px solid rgba(255,255,255,.13);border-radius:var(--radius-lg);
+  padding:clamp(18px,2.6vw,34px);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  box-shadow:0 40px 90px -60px rgba(0,0,0,.9)}
+
+/* --- 진행 바 --- */
+.diag__bar{display:flex;align-items:center;gap:12px;margin-bottom:clamp(20px,2.6vw,30px)}
+.diag__chip{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;height:38px;padding:0 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.55);
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;transition:color .3s,border-color .3s,background .3s}
+.diag__chip b{font-family:'Archivo',sans-serif;font-size:10.5px;letter-spacing:.12em;color:var(--gold)}
+.diag__chip.is-done{color:#fff;border-color:rgba(255,255,255,.3)}
+.diag__chip.is-on{color:#fff;border-color:rgba(201,162,75,.7);background:rgba(201,162,75,.14)}
+.diag__chip:disabled{opacity:.45;cursor:default}
+.diag__chip:not(:disabled):hover{border-color:rgba(201,162,75,.55);color:#fff}
+.diag__line{flex:1 1 auto;height:1px;background:rgba(255,255,255,.14);min-width:8px}
+
+/* --- 질문 · 선택지 --- */
+.diag__q{margin:0 0 16px;font-size:clamp(15px,1.45vw,18px);font-weight:800;letter-spacing:-.025em;color:#fff}
+.diag__q b{font-family:'Archivo',sans-serif;font-size:12px;color:var(--gold);letter-spacing:.1em;margin-right:9px;vertical-align:2px}
+.diag__picked{margin:-6px 0 16px;font-size:12.5px;color:rgba(255,255,255,.5)}
+.diag__picked b{color:rgba(255,255,255,.85);font-weight:700}
+.diag__picked button{font-size:12px;font-weight:700;color:var(--gold-2);border-bottom:1px solid rgba(201,162,75,.45);
+  padding:0 0 1px;margin-left:4px}
+.diag__panel{display:none;animation:diagIn .45s var(--ease)}
+.diag__panel.is-on{display:block}
+@keyframes diagIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.diag__opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px}
+.diag__opt{display:grid;gap:6px;text-align:left;padding:15px 16px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);color:#fff;
+  transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.diag__opt:hover{border-color:rgba(201,162,75,.6);background:rgba(201,162,75,.09);transform:translateY(-2px)}
+.diag__opt:active{transform:scale(.99)}
+.diag__opt-ic{display:inline-flex;width:22px;height:22px;color:var(--gold-2);margin-bottom:2px}
+.diag__opt-ic svg{width:22px;height:22px}
+.diag__opt b{font-size:14.2px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.diag__opt small{font-size:11.8px;line-height:1.55;color:rgba(255,255,255,.5)}
+
+/* --- 면적 직접 입력 --- */
+.diag__custom{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.14)}
+.diag__custom label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+  color:rgba(255,255,255,.45);margin-bottom:8px}
+.diag__custom-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diag__custom input{width:150px;height:44px;padding:0 13px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;
+  font-family:'Archivo','Noto Sans KR',sans-serif;font-size:14px;font-weight:600}
+.diag__custom input::placeholder{color:rgba(255,255,255,.35);font-weight:400}
+.diag__custom input:focus{outline:none;border-color:rgba(201,162,75,.75);background:rgba(255,255,255,.1)}
+.diag__custom input.is-err{border-color:#e08b8b;background:rgba(224,139,139,.12)}
+.diag__custom span{font-size:12.5px;color:rgba(255,255,255,.5)}
+.diag__go{height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(201,162,75,.6);
+  color:var(--gold-2);font-size:12.8px;font-weight:700;transition:background .25s,color .25s}
+.diag__go:hover{background:var(--gold);border-color:var(--gold);color:#22190a}
+.diag__err{margin:8px 0 0;font-size:12px;color:#f0b4b4}
+
+/* --- 결과 카드 --- */
+.dres{border:1px solid rgba(201,162,75,.4);border-radius:24px;padding:clamp(18px,2.4vw,30px);
+  background:radial-gradient(125% 90% at 100% 0%,rgba(201,162,75,.14),transparent 58%),rgba(9,23,39,.7)}
+.dres__kick{display:inline-flex;align-items:center;gap:9px;font-family:'Archivo',sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.dres__kick::before{content:"";width:22px;height:1px;background:currentColor}
+.dres__t{margin:12px 0 10px;font-size:clamp(1.25rem,2.1vw,1.8rem);font-weight:900;
+  line-height:1.3;letter-spacing:-.03em;color:#fff}
+.dres__sum{margin:0;font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.9}
+.dres__sum b{color:rgba(255,255,255,.85);font-weight:700;margin-right:4px}
+.dres__sum i{display:inline-block;width:4px;height:4px;border-radius:50%;background:rgba(201,162,75,.8);
+  margin:0 10px;vertical-align:middle}
+.dres__why{margin:14px 0 0;font-size:14px;line-height:1.85;color:rgba(255,255,255,.8)}
+.dres__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(18px,2.6vw,30px);
+  margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13)}
+.dres__grid h4{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold)}
+.dres__proc ol{list-style:none;counter-reset:ds;margin:0;padding:0;display:grid;gap:9px}
+.dres__proc li{counter-increment:ds;display:grid;grid-template-columns:26px 1fr;gap:10px;
+  font-size:13.2px;line-height:1.65;color:rgba(255,255,255,.82)}
+.dres__proc li::before{content:counter(ds,decimal-leading-zero);font-family:'Archivo',sans-serif;
+  font-size:10.5px;font-weight:700;color:var(--gold);padding-top:3px}
+.dres__spec{margin:0;font-size:12.8px;line-height:1.75;color:rgba(255,255,255,.72)}
+.dres__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dres__tags span{padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  font-size:11px;font-weight:600;color:rgba(255,255,255,.72)}
+.dres__links{display:grid;gap:7px;margin-top:16px}
+.dres__links a{display:inline-flex;align-items:center;gap:8px;font-size:12.8px;font-weight:700;
+  color:var(--gold-2);border-bottom:1px solid rgba(201,162,75,.32);padding-bottom:3px;width:fit-content;
+  transition:color .25s,border-color .25s}
+.dres__links a:hover{color:#fff;border-color:#fff}
+.dres__links a span{font-family:'Archivo',sans-serif}
+.dres__size{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);
+  font-size:12.3px;line-height:1.7;color:rgba(255,255,255,.66)}
+.dres__size b{color:var(--gold-2);font-weight:700;margin-right:6px}
+.dres__cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.dres__cta-note{font-size:11.8px;color:rgba(255,255,255,.5);line-height:1.6;max-width:30ch}
+.dres__again{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.dres__again button{font-size:12.2px;font-weight:600;color:rgba(255,255,255,.5);
+  transition:color .25s}
+.dres__again button:hover{color:#fff}
+
+.diag__foot{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);font-size:11.6px;line-height:1.8;color:rgba(255,255,255,.52)}
+
+/* --- 견적 폼으로 이동했을 때 강조 --- */
+.form.is-flash{animation:formFlash 1.9s var(--ease)}
+@keyframes formFlash{
+  0%{box-shadow:0 0 0 0 rgba(201,162,75,0),0 40px 90px -40px rgba(0,0,0,.75)}
+  22%{box-shadow:0 0 0 4px rgba(201,162,75,.85),0 40px 90px -40px rgba(0,0,0,.75)}
+  100%{box-shadow:0 0 0 0 rgba(201,162,75,0),0 40px 90px -40px rgba(0,0,0,.75)}
+}
+
+@media (max-width:900px){
+  .dres__grid{grid-template-columns:1fr;gap:20px}
+  .dres__cta-note{max-width:100%}
+}
+@media (max-width:640px){
+  .diag__bar{gap:7px}
+  .diag__chip{height:34px;padding:0 10px;font-size:11px;gap:6px}
+  .diag__chip b{font-size:9.5px}
+  .diag__line{min-width:4px}
+  .diag__opts{grid-template-columns:1fr;gap:8px}
+  .diag__opt{padding:13px 14px;grid-template-columns:22px 1fr;align-items:start;column-gap:11px}
+  .diag__opt-ic{grid-row:span 2}
+  .diag__custom input{width:110px}
+  .diag__go{flex:1 1 auto;justify-content:center}
+  .dres__cta .btn{width:100%;justify-content:center}
+  .dres__proc li{font-size:12.6px}
 }
