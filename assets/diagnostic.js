@@ -58,8 +58,8 @@
       label: '방수 자재 · 도막재 구매',
       field: '방수자재 · 제품 구매 문의',
       symptoms: [
-        { label: '우레탄 도막재 구매', desc: 'KS-PU100 · KS-PU200', rec: 'pu100' },
-        { label: '폴리우레아 구매', desc: 'KS-UREA900 · 220kg 드럼', rec: 'urea' },
+        { label: '우레탄 도막재 구매', desc: 'KS-SPU-65 · KS-UFN-55', rec: 'pu100' },
+        { label: '폴리우레아 구매', desc: 'KS-SRU-900 · 220kg 드럼', rec: 'urea' },
         { label: '바닥재 · 에폭시 구매', desc: 'KS-FLOOR80 · KS-EPOXY300 · KS-CRETE', rec: 'floorLine' },
         { label: '누수보수 주입재', desc: '아크릴 · 발포우레탄 · 에폭시', rec: 'injectionLine' },
         { label: '포장·최소주문량·납기 상담', desc: '품목을 아직 정하지 못함', rec: 'supply' }
@@ -103,7 +103,7 @@
       tags: ['이중 방수층', '부분 절연', '자외선 89% 차단'],
       links: [
         ['methods.html#m-complex', '복합시트방수 공법 상세'],
-        ['products.html#pu200', 'KS-PU200 2액형 우레탄'],
+        ['products.html#pu200', 'KS-UFN-55 2액형 우레탄'],
         ['cases.html?m=complex', '복합시트 시공사례']
       ]
     },
@@ -143,7 +143,7 @@
     },
     urea: {
       kicker: '추천 공법 · 신축·대면적',
-      name: '폴리우레아 방수 (KS-UREA900)',
+      name: '폴리우레아 방수 (KS-SRU-900)',
       spec: '100% 고형분 폴리우레아 고압 스프레이 · 3~5분 경화 · 무용제 · 무이음',
       why: '대면적 신축은 이음새 수를 줄이는 것이 관건입니다. 폴리우레아는 3~5분 내에 경화되어 수직면에서도 흐르지 않아 한 번에 목표 두께를 확보하고, 무이음 도막으로 공정을 줄일 수 있습니다.',
       steps: [
@@ -154,7 +154,7 @@
       ],
       tags: ['3분 경화', '무이음', '수직면 무흐름'],
       links: [
-        ['products.html#urea900', 'KS-UREA900 제품 상세'],
+        ['products.html#urea900', 'KS-SRU-900 제품 상세'],
         ['methods.html#m-system', '시스템 구성 — 노출·비노출']
       ]
     },
@@ -172,7 +172,7 @@
       tags: ['현장별 최대 7년 보증', '내마모', '이중 보강'],
       links: [
         ['methods.html#m-system', '시스템 구성 — 두께·보증'],
-        ['products.html#urea900', 'KS-UREA900 제품 상세']
+        ['products.html#urea900', 'KS-SRU-900 제품 상세']
       ]
     },
     floor80: {
@@ -262,18 +262,18 @@
     },
     terrace: {
       kicker: '추천 제품 · 테라스·발코니',
-      name: '우레탄 도막방수 (KS-PU100)',
+      name: '우레탄 도막방수 (KS-SPU-65)',
       spec: 'KS F 3211 · 1액형 · 신장율 450% 이상 · 자외선 차단 탑코트',
       why: '테라스·발코니는 면적이 좁고 모서리와 배수구가 많아 이음새 없는 도막이 유리합니다. 1액형은 배합 과정이 없어 배합 불량으로 생기는 하자를 줄이고, 후도막 시공으로 이음새 없는 방수층을 만듭니다.',
       steps: [
         '바탕 정리 · 프라이머',
         '모서리·배수구 보강매쉬 보강',
-        'KS-PU100 1차·2차 도포 (1.0mm)',
+        'KS-SPU-65 1차·2차 도포 (1.0mm)',
         '자외선 차단 탑코트 마감'
       ],
       tags: ['1액형', '신장 450%↑', '무이음'],
       links: [
-        ['products.html#pu100', 'KS-PU100 제품 상세'],
+        ['products.html#pu100', 'KS-SPU-65 제품 상세'],
         ['methods.html#m-system', '시스템 구성 — 노출·비노출']
       ]
     },
@@ -363,7 +363,7 @@
     },
     pu100: {
       kicker: '추천 제품 · 우레탄 도막재',
-      name: 'KS-PU100 1액형 우레탄 도막방수재',
+      name: 'KS-SPU-65 1액형 우레탄 도막방수재',
       spec: 'KS F 3211 · 20kg · 신장율 450% 이상 · 노출용 SPU-60 / 비노출용 STU-40',
       why: '주제와 경화제를 섞는 과정이 없어 배합 불량으로 생기는 하자가 줄고, 후도막 시공으로 이음새 없는 방수층을 만듭니다. 옥상 노출·비노출과 주차장 슬래브에 쓰는 기본 도막재입니다.',
       steps: [
@@ -374,8 +374,8 @@
       ],
       tags: ['1액형', 'KS F 3211', '신장 450%↑'],
       links: [
-        ['products.html#pu100', 'KS-PU100 제품 상세'],
-        ['products.html#pu200', 'KS-PU200 2액형 우레탄']
+        ['products.html#pu100', 'KS-SPU-65 제품 상세'],
+        ['products.html#pu200', 'KS-UFN-55 2액형 우레탄']
       ]
     },
     floorLine: {
