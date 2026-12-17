@@ -1186,3 +1186,17 @@ html.translated-ltr .hd__tel,html.translated-rtl .hd__tel{font-size:12.4px;paddi
   .dres__cta .btn{width:100%;justify-content:center}
   .dres__proc li{font-size:12.6px}
 }
+
+/* ============================================================
+   제품 라인업 확장 (2026-12) — 모델 인덱스 · 표 행 앵커
+   ============================================================ */
+.lineup-index{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.lineup-index__hd{margin:0 0 10px;font-size:11.6px;font-weight:700;color:var(--muted-2);letter-spacing:.02em}
+a.chip{transition:background .25s,color .25s,border-color .25s;cursor:pointer}
+a.chip:hover{background:rgba(11,28,48,.08);color:#0b1c30}
+tr[id]{scroll-margin-top:150px}
+tr[id]:target th,tr[id]:target td{background:rgba(201,162,75,.15)}
+tr[id]:target th{box-shadow:inset 3px 0 0 var(--gold)}
+@media (max-width:640px){
+  tr[id]{scroll-margin-top:120px}
+}
