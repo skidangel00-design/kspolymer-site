@@ -16,7 +16,7 @@
 work/homepage/
   index.html          메인 (히어로 A안: 제품 | 시공 분할)
   products.html       제품 라인업 · 물성표 · 카탈로그
-  methods.html        시공 공법 11개 (복합시트·외벽·보수보강·균열·인젝션·탄소보강)
+  methods.html        시공 공법 12개 (복합시트·수작업 우레아·외벽·보수보강·균열·인젝션·탄소보강)
   cases.html          시공사례 366건 (필터·검색·페이지네이션·라이트박스)
   resources.html      공지사항·기술자료 10건 + 보수자료 4건 + 다운로드
   404.html            없는 주소 안내
