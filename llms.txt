@@ -31,7 +31,7 @@
 - [KS POLYMER 홈](https://kspolymer.com/): 제품과 시공 소개, 스마트 공법·제품 진단기, 견적 문의
 - [제품 라인업](https://kspolymer.com/products.html): 10개 자재군, 물성표, 6종 상품 소개(수작업 우레아 2종 포함), 카탈로그
 - [시공 공법](https://kspolymer.com/methods.html): 복합시트방수·수작업 우레아 방수(분사 비산 없음·고가 장비 불필요)·외벽 방수·균열 보수·인젝션·탄소보강 등 12개 공법
-- [시공사례](https://kspolymer.com/cases.html): 2015년부터 366건 현장, 사진 5,941장, 59개 시·군
+- [시공사례](https://kspolymer.com/cases.html): 2015년부터 367건 현장, 사진 5,955장, 59개 시·군
 - [자료실](https://kspolymer.com/resources.html): 공지사항·기술자료, 하자보증 안내, 국·영문 카탈로그 다운로드
 
 ## 자주 묻는 내용

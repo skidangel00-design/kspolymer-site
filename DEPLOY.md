@@ -17,7 +17,7 @@ work/homepage/
   index.html          메인 (히어로 A안: 제품 | 시공 분할)
   products.html       제품 라인업 · 물성표 · 카탈로그
   methods.html        시공 공법 12개 (복합시트·수작업 우레아·외벽·보수보강·균열·인젝션·탄소보강)
-  cases.html          시공사례 366건 (필터·검색·페이지네이션·라이트박스)
+  cases.html          시공사례 367건 (필터·검색·페이지네이션·라이트박스)
   resources.html      공지사항·기술자료 10건 + 보수자료 4건 + 다운로드
   404.html            없는 주소 안내
   .nojekyll           Jekyll 처리 비활성 (필수)
@@ -29,9 +29,9 @@ work/homepage/
     app.js            헤더·메뉴·리빌·언어(Google 번역)·아코디언·섹션 내비·견적 폼
     diagnostic.js     스마트 공법·제품 진단기 (3단계 선택 → 추천 → 견적 폼 자동 채움)
     cases.js          시공사례 렌더링/필터/라이트박스
-    data/cases.js     366건 데이터 (페이지에서 직접 로드)
+    data/cases.js     367건 데이터 (페이지에서 직접 로드)
     data/cases.json   같은 데이터의 JSON 원본
-    case-img/KSG-###/  사례별 현장 사진 (600px, 총 5,941장)
+    case-img/KSG-###/  사례별 현장 사진 (600px, 총 5,955장)
     ref-img/          자료실 사진 55장
     img/              로고·히어로·제품 이미지
     img/products/     제품 패키지 이미지 (KS-PU100 ~ KS-CRETE)
@@ -64,7 +64,7 @@ python3 -m http.server 8000
 cd work/homepage
 git init -b main
 git add .
-git commit -m "KS POLYMER website: 5 pages + 366 cases + catalogs"
+git commit -m "KS POLYMER website: 5 pages + 367 cases + catalogs"
 
 # 저장소 생성 + 푸시 (공개 저장소여야 무료 Pages 사용 가능)
 gh repo create ks-polymer-site --public --source=. --remote=origin --push
@@ -157,7 +157,7 @@ git add -A && git commit -m "update" && git push
 
 | 항목 | 값 |
 |---|---|
-| 사이트 전체 | 약 330MB (사진 5,941장 포함) |
+| 사이트 전체 | 약 330MB (사진 5,955장 포함) |
 | 사진 1장 | 평균 52KB (600×338) |
 | GitHub Pages 권장 한도 | 1GB (사이트), 100MB (파일 1개) |
 
